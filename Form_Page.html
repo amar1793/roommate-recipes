@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Recipe</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #fff8f0;
+      padding: 20px;
+    }
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 300px;
+      margin: auto;
+      box-shadow: 0 0 10px #ccc;
+    }
+    input, textarea {
+      width: 100%;
+      margin: 10px 0;
+      padding: 8px;
+    }
+    button {
+      background: orange;
+      border: none;
+      padding: 10px;
+      width: 100%;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<h2 align="center">Add Recipe 🍲</h2>
+
+<form id="recipeForm">
+  <input type="text" id="title" placeholder="Recipe Name" required>
+  <textarea id="ingredients" placeholder="Ingredients" required></textarea>
+  <textarea id="steps" placeholder="Steps" required></textarea>
+  <button type="submit">Save Recipe</button>
+</form>
+
+<script>
+document.getElementById("recipeForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  let recipe = {
+    title: document.getElementById("title").value,
+    ingredients: document.getElementById("ingredients").value,
+    steps: document.getElementById("steps").value
+  };
+
+  let recipes = JSON.parse(localStorage.getItem("recipes")) || [];
+  recipes.push(recipe);
+  localStorage.setItem("recipes", JSON.stringify(recipes));
+
+  alert("Recipe saved!");
+  this.reset();
+});
+</script>
+
+</body>
+</html>

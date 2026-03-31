@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>View Recipes</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4fff4;
+      padding: 20px;
+    }
+    .recipe {
+      background: white;
+      padding: 15px;
+      margin: 10px auto;
+      border-radius: 10px;
+      width: 400px;
+      box-shadow: 0 0 10px #ccc;
+    }
+    h3 {
+      color: green;
+    }
+  </style>
+</head>
+<body>
+
+<h2 align="center">My Recipes 🍴</h2>
+
+<div id="recipeList"></div>
+
+<script>
+let recipes = JSON.parse(localStorage.getItem("recipes")) || [];
+let container = document.getElementById("recipeList");
+
+recipes.forEach(r => {
+  let div = document.createElement("div");
+  div.className = "recipe";
+
+  div.innerHTML = `
+    <h3>${r.title}</h3>
+    <p><b>Ingredients:</b><br>${r.ingredients}</p>
+    <p><b>Steps:</b><br>${r.steps}</p>
+  `;
+
+  container.appendChild(div);
+});
+</script>
+
+</body>
+</html>
